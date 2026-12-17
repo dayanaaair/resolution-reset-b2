@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#20352f">
+  <meta name="description" content="An interactive B2+ English lesson on New Year's resolutions, habit formation and debate skills.">
+  <title>Resolution Reset · B2+ English Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">Resolution Reset</a>
+    <nav aria-label="Lesson navigation">
+      <a href="#lexis">Lexis</a>
+      <a href="#practice">Practice</a>
+      <a href="#debate">Debate</a>
+    </nav>
+    <button class="progress-button" id="progressButton" type="button" aria-label="Show progress"><span id="progressText">0%</span><i></i></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">B2+ vocabulary & speaking lab</p>
+        <h1>Why resolutions<br><em>fall apart</em></h1>
+        <p class="lead">Ten powerful expressions for talking about motivation, setbacks and lasting change — then put them to work in real debates.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#lexis">Start with the vocabulary</a>
+          <a class="ghost" href="#debate">Jump to debates</a>
+        </div>
+        <div class="stats" aria-label="Lesson overview">
+          <span><strong>10</strong> lexical units</span>
+          <span><strong>5</strong> interactive tasks</span>
+          <span><strong>8</strong> debate prompts</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="calendar"><span>JAN</span><strong>01</strong><small>reset?</small></div>
+        <div class="path"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="note note-one">motivation ≠ system</div>
+        <div class="note note-two">progress over perfection</div>
+      </div>
+    </section>
+
+    <section class="section" id="lexis" data-section="lexis">
+      <header class="section-head">
+        <p class="eyebrow">01 · Build your range</p>
+        <h2>10 lexical units to own</h2>
+        <p>Tap each card to reveal the meaning, a natural example and a speaking prompt.</p>
+      </header>
+      <div class="vocab-grid" id="vocabGrid"></div>
+      <button class="complete" data-complete="lexis" type="button">Mark vocabulary complete</button>
+    </section>
+
+    <section class="section warm" id="practice" data-section="practice">
+      <header class="section-head">
+        <p class="eyebrow">02 · Controlled practice</p>
+        <h2>Make the language stick</h2>
+        <p>Work through the tasks in order. Your answers are saved on this device.</p>
+      </header>
+
+      <article class="exercise-card">
+        <div class="exercise-title"><span>Task A</span><h3>Match the meanings</h3></div>
+        <p>Choose the lexical unit that matches each definition.</p>
+        <div class="match-list" id="matchExercise"></div>
+        <button class="check" id="checkMatch" type="button">Check answers</button>
+        <p class="feedback" id="matchFeedback" role="status" aria-live="polite"></p>
+      </article>
+
+      <article class="exercise-card">
+        <div class="exercise-title"><span>Task B</span><h3>Complete the sentences</h3></div>
+        <div class="word-bank" id="wordBank"></div>
+        <div class="gap-list" id="gapExercise"></div>
+        <button class="check" id="checkGaps" type="button">Check answers</button>
+        <p class="feedback" id="gapFeedback" role="status" aria-live="polite"></p>
+      </article>
+
+      <article class="exercise-card">
+        <div class="exercise-title"><span>Task C</span><h3>Which phrase fits best?</h3></div>
+        <p>Read each situation and choose the most precise response.</p>
+        <div class="scenario-grid" id="scenarioExercise"></div>
+        <button class="check" id="checkScenarios" type="button">Check answers</button>
+        <p class="feedback" id="scenarioFeedback" role="status" aria-live="polite"></p>
+      </article>
+
+      <article class="exercise-card open-task">
+        <div class="exercise-title"><span>Task D</span><h3>Repair the broken resolutions</h3></div>
+        <p>What is wrong with each resolution? Rewrite it so that it could lead to sustainable change. Use at least one target expression in each answer.</p>
+        <div class="repair-grid">
+          <label><strong>“I’ll study English for five hours every day.”</strong><textarea data-save="repair-1" placeholder="Problem + improved resolution..."></textarea></label>
+          <label><strong>“I’ll go to the gym seven days a week.”</strong><textarea data-save="repair-2" placeholder="Problem + improved resolution..."></textarea></label>
+          <label><strong>“I’ll never eat sugar again.”</strong><textarea data-save="repair-3" placeholder="Problem + improved resolution..."></textarea></label>
+          <label><strong>“I’ll read 100 books this year.”</strong><textarea data-save="repair-4" placeholder="Problem + improved resolution..."></textarea></label>
+        </div>
+        <div class="language-meter" data-meter-for="repair"><span>Target language used:</span><strong>0 / 10</strong><div><i></i></div></div>
+      </article>
+
+      <article class="exercise-card open-task">
+        <div class="exercise-title"><span>Task E</span><h3>The comeback story</h3></div>
+        <p>Write a short story about someone whose resolution nearly fails. Include the goal, the setback, the turning point and the result. Use at least 5 target expressions.</p>
+        <textarea class="story-box" data-save="story" id="story" placeholder="At first, Maya relied on sheer willpower..."></textarea>
+        <div class="language-meter" data-meter-for="story"><span>Target language used:</span><strong>0 / 10</strong><div><i></i></div></div>
+      </article>
+
+      <button class="complete" data-complete="practice" type="button">Mark practice complete</button>
+    </section>
+
+    <section class="section dark" id="debate" data-section="debate">
+      <header class="section-head">
+        <p class="eyebrow">03 · Activate the language</p>
+        <h2>Resolution debate club</h2>
+        <p>Choose a side, prepare your argument and use at least 3 target expressions in each response.</p>
+      </header>
+
+      <div class="debate-tools">
+        <div><strong>Useful ways to enter the debate</strong><span>From my perspective…</span><span>The underlying issue is…</span><span>I take your point, but…</span><span>A more sustainable approach would be…</span></div>
+        <div><strong>Challenge the idea, not the person</strong><span>That assumes that…</span><span>What evidence supports…?</span><span>Would that still apply if…?</span><span>The counterargument is…</span></div>
+      </div>
+
+      <div class="debate-list" id="debateList"></div>
+      <button class="complete light" data-complete="debate" type="button">Mark debates complete</button>
+    </section>
+
+    <section class="finish" id="finish">
+      <p class="eyebrow">Finish line</p>
+      <h2>Make one idea stick.</h2>
+      <p>Choose the expression you are most likely to use outside this lesson and complete the exit ticket.</p>
+      <label>One idea I’m taking away is…<textarea data-save="exit-ticket" placeholder="Use one or two target expressions..."></textarea></label>
+      <button class="reset" id="resetAll" type="button">Reset all answers</button>
+    </section>
+  </main>
+
+  <div class="mobile-progress"><i></i></div>
+  <script src="app.js"></script>
+</body>
+</html>
