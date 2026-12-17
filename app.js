@@ -7,6 +7,7 @@ const lexis = [
   {
     term: "follow through on a commitment",
     label: "verb phrase",
+    translation: "довести взятое на себя обязательство до конца",
     definition: "to do what you promised or intended, especially when it requires effort over time",
     example: "Making a resolution is easy; following through on the commitment is the real challenge.",
     prompt: "What helps you follow through when the initial excitement fades?"
@@ -14,6 +15,7 @@ const lexis = [
   {
     term: "fall by the wayside",
     label: "idiom",
+    translation: "отойти на второй план; быть заброшенным",
     definition: "to be abandoned, forgotten or no longer prioritised before it is completed",
     example: "Exercise often falls by the wayside when work becomes stressful.",
     prompt: "Which good habit tends to fall by the wayside in your busiest weeks?"
@@ -21,6 +23,7 @@ const lexis = [
   {
     term: "an overambitious target",
     label: "collocation",
+    translation: "чрезмерно амбициозная цель",
     definition: "a goal that is unrealistically difficult in relation to your time, energy or experience",
     example: "Reading a book every day was an overambitious target for someone with a full-time job.",
     prompt: "When can an overambitious target be useful rather than harmful?"
@@ -28,6 +31,7 @@ const lexis = [
   {
     term: "rely on sheer willpower",
     label: "verb phrase",
+    translation: "полагаться исключительно на силу воли",
     definition: "to depend only on determination, without changing your environment or creating a system",
     example: "If you rely on sheer willpower, one exhausting week can destroy the whole plan.",
     prompt: "What can people use instead of relying on sheer willpower?"
@@ -35,6 +39,7 @@ const lexis = [
   {
     term: "build momentum",
     label: "collocation",
+    translation: "набирать темп",
     definition: "to make gradual progress that creates energy and makes further progress easier",
     example: "Two short workouts a week helped her build momentum without feeling overwhelmed.",
     prompt: "What tiny action could help you build momentum this month?"
@@ -42,6 +47,7 @@ const lexis = [
   {
     term: "hold yourself accountable",
     label: "verb phrase",
+    translation: "самому контролировать выполнение своих обязательств",
     definition: "to take responsibility for your actions and regularly check whether you are doing what you planned",
     example: "He uses a habit tracker to hold himself accountable rather than to punish himself.",
     prompt: "Do you need another person to hold you accountable? Why or why not?"
@@ -49,6 +55,7 @@ const lexis = [
   {
     term: "a temporary lapse",
     label: "noun phrase",
+    translation: "временный срыв",
     definition: "a short period in which you fail to maintain a habit, without necessarily abandoning it",
     example: "Missing two study sessions was a temporary lapse, not proof that she had failed.",
     prompt: "How should someone respond to a temporary lapse?"
@@ -56,6 +63,7 @@ const lexis = [
   {
     term: "an all-or-nothing mindset",
     label: "noun phrase",
+    translation: "мышление по принципу «всё или ничего»",
     definition: "a way of thinking that treats anything less than complete success as total failure",
     example: "An all-or-nothing mindset can turn one missed workout into a month of inactivity.",
     prompt: "Where do you notice all-or-nothing thinking in everyday life?"
@@ -63,6 +71,7 @@ const lexis = [
   {
     term: "intrinsic motivation",
     label: "noun phrase",
+    translation: "внутренняя мотивация",
     definition: "the desire to do something because the activity itself is satisfying, interesting or meaningful",
     example: "Intrinsic motivation is more reliable than praise when nobody is watching.",
     prompt: "Which activity gives you genuine intrinsic motivation?"
@@ -70,6 +79,7 @@ const lexis = [
   {
     term: "sustainable change",
     label: "collocation",
+    translation: "устойчивые долгосрочные изменения",
     definition: "an improvement that is realistic enough to be maintained over a long period",
     example: "The aim is sustainable change, not a dramatic routine that lasts for ten days.",
     prompt: "What makes a lifestyle change sustainable?"
@@ -171,7 +181,7 @@ function renderVocab() {
     card.type = "button";
     card.className = "vocab-card";
     card.setAttribute("aria-label", `${item.term}. Tap to reveal meaning.`);
-    card.innerHTML = `<span class="inner"><span class="vocab-face vocab-front"><span>${String(index + 1).padStart(2, "0")} · ${item.label}</span><h3>${item.term}</h3><small>Tap to reveal</small></span><span class="vocab-face vocab-back"><strong>Meaning</strong><p>${item.definition}</p><strong>In context</strong><p>${item.example}</p><em>${item.prompt}</em></span></span>`;
+    card.innerHTML = `<span class="inner"><span class="vocab-face vocab-front"><span>${String(index + 1).padStart(2, "0")} · ${item.label}</span><h3>${item.term}</h3><small>Tap to reveal</small></span><span class="vocab-face vocab-back"><strong>Перевод</strong><p class="translation">${item.translation}</p><strong>Meaning</strong><p>${item.definition}</p><strong>In context</strong><p>${item.example}</p><em>${item.prompt}</em></span></span>`;
     card.addEventListener("click", () => {
       card.classList.toggle("flipped");
       card.setAttribute("aria-pressed", String(card.classList.contains("flipped")));
@@ -355,3 +365,4 @@ document.querySelector("#resetAll").addEventListener("click", () => {
     location.reload();
   }
 });
+
