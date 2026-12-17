@@ -103,8 +103,8 @@ h1 em { color: var(--coral); font-weight: 400; }
 .dark .section-head p:last-child { color:#d5dfda; }
 
 .vocab-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
-.vocab-card { position:relative; min-height:250px; padding:0; border:1px solid var(--line); border-radius:26px; background:#fff; cursor:pointer; text-align:left; overflow:hidden; perspective:1000px; }
-.vocab-card .inner { position:relative; min-height:250px; transition:transform .55s; transform-style:preserve-3d; }
+.vocab-card { position:relative; width:100%; min-width:0; min-height:250px; padding:0; border:1px solid var(--line); border-radius:26px; background:#fff; cursor:pointer; text-align:left; overflow:hidden; perspective:1000px; }
+.vocab-card .inner { position:relative; display:block; width:100%; min-width:0; min-height:250px; transition:transform .55s; transform-style:preserve-3d; }
 .vocab-card.flipped .inner { transform:rotateY(180deg); }
 .vocab-face { position:absolute; inset:0; padding:26px; backface-visibility:hidden; display:flex; flex-direction:column; }
 .vocab-front { justify-content:space-between; background:linear-gradient(145deg,#fff,#f8f2e7); }
@@ -186,7 +186,7 @@ select:focus, textarea:focus { outline:3px solid rgba(228,111,88,.23); border-co
   .topbar { grid-template-columns:1fr auto; padding:12px 16px; }
   .topbar nav { display:none; }
   .hero { min-height:auto; padding:25px 18px 50px; }
-  .hero-art { height:340px; }
+  .hero-art { height:340px; overflow:hidden; }
   .calendar { left:12%; top:8%; width:210px; height:235px; }
   .calendar strong { font-size:5.4rem; }
   .note-one { right:0; top:4%; }.note-two { left:1%; bottom:3%; }
@@ -212,3 +212,4 @@ select:focus, textarea:focus { outline:3px solid rgba(228,111,88,.23); border-co
 }
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vocab-card .inner{transition:none}}
+
